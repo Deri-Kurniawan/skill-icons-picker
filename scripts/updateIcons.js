@@ -57,20 +57,27 @@ fetch(`${API_URL}/readme.md`)
         return;
       }
 
+      const serialized = JSON.stringify(updatedIcons, null, 2).trim();
+      const usesCrlf = data.includes("\r\n");
       const currentIconsMatch = data.match(iconsVarRegex);
-      if (
-        currentIconsMatch &&
-        currentIconsMatch[0].includes(JSON.stringify(updatedIcons))
-      ) {
+      const currentSerialized = currentIconsMatch?.[0]
+        .replace(/^export const ICONS = /, "")
+        .replace(/;\s*$/, "")
+        .replace(/\r\n/g, "\n");
+
+      if (currentSerialized === serialized) {
         console.info("No new icons to update.");
         return;
       }
 
       const updatedContent = data.replace(
         iconsVarRegex,
-        `export const ICONS = ${JSON.stringify(updatedIcons, null, 2).trim()};`
+        () => `export const ICONS = ${serialized};`
       );
-      fs.writeFileSync("src/lib/const.ts", updatedContent);
+      fs.writeFileSync(
+        "src/lib/const.ts",
+        usesCrlf ? updatedContent.replace(/\n/g, "\r\n") : updatedContent
+      );
       console.info("Updated ICONS variable in const.ts");
     });
   })

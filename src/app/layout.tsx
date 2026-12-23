@@ -54,7 +54,7 @@ export default function RootLayout({
                       Icon picker tool for{" "}
                       <a
                         href={env.NEXT_PUBLIC_BASE_API_URL}
-                        className="underline"
+                        className="font-medium text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand-hover hover:decoration-brand focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -93,7 +93,7 @@ export default function RootLayout({
                     Made by{" "}
                     <a
                       href="https://github.com/Deri-Kurniawan"
-                      className="underline"
+                      className="underline decoration-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

@@ -59,7 +59,7 @@ const IconDownloader = ({ formats = DEFAULT_FORMATS }) => {
         <Button
           key={format}
           onClick={() => saveAs(format)}
-          className="uppercase"
+          className="uppercase font-mono text-xs"
         >
           .{format}
         </Button>

@@ -35,15 +35,18 @@ const CodeBlock: FC<CodeBlockProps> = ({
     }
   }, [copied, handlerCopied]);
 
-  const copyToClipboard = () => {
-    handlerCopied.open();
-
-    navigator.clipboard.writeText(copyText as string);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(copyText as string);
+      handlerCopied.open();
+    } catch {
+      handlerCopied.close();
+    }
   };
 
   return (
     <div className={cn("relative w-full", className)} {...props}>
-      <pre className="w-full p-4 pr-24 overflow-x-auto font-mono text-sm bg-secondary rounded-lg max-h-20">
+      <pre className="w-full p-4 pr-24 overflow-x-auto font-mono text-sm bg-secondary border border-border/70 rounded-lg max-h-20">
         <code className="w-full">{children}</code>
       </pre>
       {copyText && (
@@ -53,13 +56,18 @@ const CodeBlock: FC<CodeBlockProps> = ({
               <Button
                 variant="outline"
                 size="icon"
-                className="absolute -translate-y-1/3 right-4 top-1/3"
+                aria-label="Copy to clipboard"
+                className={cn(
+                  "absolute -translate-y-1/3 right-4 top-1/3",
+                  copied &&
+                    "border-success/60 bg-success-soft text-success hover:border-success hover:bg-success-soft hover:text-success"
+                )}
                 onClick={copyToClipboard}
               >
                 {copied ? (
-                  <IconClipboardFill className="size-8" />
+                  <IconClipboardFill />
                 ) : (
-                  <IconClipboard className="size-8" />
+                  <IconClipboard />
                 )}
               </Button>
             </TooltipTrigger>
