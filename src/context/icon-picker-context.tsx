@@ -85,7 +85,7 @@ export const IconPickerProvider: FC<IconPickerProviderProps> = ({
   });
 
   const [selectedIconIds, setSelectedIconIds] = useQueryState(
-    "icon",
+    "i",
     parseAsArrayOf(parseAsString).withDefault([])
   );
   const [theme, setTheme] = useQueryState(
